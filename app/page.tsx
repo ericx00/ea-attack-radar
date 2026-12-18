@@ -5,6 +5,7 @@ import { radarToken } from '@/lib/site'
 import { Chart } from './chart'
 import { TrendBadge } from './trend'
 import { Paused } from './paused'
+import { AfricaMap } from './africa-map'
 
 export default async function Home() {
   const token = radarToken()
@@ -26,6 +27,16 @@ export default async function Home() {
             language.
           </p>
         </div>
+        {data && (
+          <AfricaMap
+            countries={data.countries.map((c) => ({
+              code: c.code,
+              name: c.name,
+              spikes: c.l3Target?.spikes.length ?? 0,
+              trendDir: (c.l3Target?.trend.direction === 'up' ? 'up' : c.l3Target?.trend.direction === 'down' ? 'down' : 'flat') as 'up' | 'down' | 'flat',
+            }))}
+          />
+        )}
       </section>
 
       {!data ? (
